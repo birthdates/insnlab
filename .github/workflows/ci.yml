@@ -1,0 +1,22 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+    tags: [ "v*" ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-and-test:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build insnlab (ARM64 Assembly + C)
+        run: make all
+      - name: Run unit tests
+        run: make test
+      - name: Run microbenchmarks
+        run: make bench
+      - name: Verify JSON output
+        run: ./build/insnlab --json
